@@ -1,0 +1,26 @@
+version: "3"
+services:
+  app:
+    build:
+      context: .
+      dockerfile: .Dockerfile
+    ports:
+      - 37111:4000
+    environment:
+      # Puerto de la aplicacion dentro del contenedor
+      - PORT=4000
+      # URI de conexion a MongoDB usando el nombre del servicio como host
+      # Dentro de Docker Compose los servicios se comunican por nombre, no por localhost
+      - MONGO_URI=mongodb://admin:secret@mongodb:27017
+      - DB_NAME=moviesdb
+      # Clave secreta para firmar tokens JWT
+      - JWT_SECRET=movies_jwt_secret_key
+    depends_on:
+      - mongodb
+  mongodb:
+    image: mongo:latest
+    ports:
+      - 27017:27017
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=secret

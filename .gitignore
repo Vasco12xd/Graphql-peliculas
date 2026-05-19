@@ -1,0 +1,5 @@
+node_modules/
+dist/
+build/
+# El archivo .env contiene credenciales y no debe subirse al repositorio
+.env

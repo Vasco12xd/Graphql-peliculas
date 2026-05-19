@@ -1,0 +1,13 @@
+# Los comentarios provienen de una API externa consumida con Axios
+# No tienen mutaciones ya que son datos de solo lectura desde JSONPlaceholder
+type Comment {
+    id: Int
+    postId: Int
+    name: String
+    email: String
+    body: String
+}
+
+type Query {
+    getComments: [Comment]
+}

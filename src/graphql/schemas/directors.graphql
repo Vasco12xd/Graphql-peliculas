@@ -1,0 +1,38 @@
+type Query {
+    getDirectors: [Director]
+}
+
+# Director tiene una relacion con Genre almacenada como lista de IDs en MongoDB
+# El resolver de Director.genres resuelve cada ID al objeto Genre completo
+type Director {
+    _id: ID!
+    name: String!
+    email: String!
+    age: Int!
+    nationality: String!
+    yearsOfExperience: Int!
+    genres: [Genre]
+}
+
+type Mutation {
+    createDirector(director: NewDirectorInput!): String!
+    updateDirector(_id: ID, director: EditDirectorInput!): String!
+}
+
+input NewDirectorInput {
+    name: String!
+    email: String!
+    age: Int!
+    nationality: String!
+    yearsOfExperience: Int!
+    genres: [ID]
+}
+
+input EditDirectorInput {
+    name: String
+    email: String
+    age: Int
+    nationality: String
+    yearsOfExperience: Int
+    genres: [String!]!
+}

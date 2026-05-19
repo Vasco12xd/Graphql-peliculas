@@ -1,0 +1,29 @@
+type Query {
+    getActors: [Actor]
+    getActorByName(name: String!): [Actor]
+    getActorsInMongo: [Actor]
+}
+
+type Actor {
+    _id: ID!
+    name: String!
+    birthDate: String!
+    nationality: String!
+    email: String!
+}
+
+# Todas las mutaciones de Actor en un solo bloque
+# GraphQL no permite declarar el mismo tipo mas de una vez en el mismo schema
+type Mutation {
+    createActor(input: ActorInput!): Actor
+    createActorInMongo(actor: ActorInput!): String
+    updateActor(_id: ID!, input: ActorInput!): Actor
+    deleteActor(_id: ID!): Boolean
+}
+
+input ActorInput {
+    name: String!
+    birthDate: String!
+    nationality: String!
+    email: String!
+}

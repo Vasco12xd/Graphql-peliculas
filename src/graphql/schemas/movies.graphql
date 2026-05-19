@@ -1,0 +1,14 @@
+type Query {
+    getMovies: [Movie]
+    getMovieByGenre(genre: String!): [Movie]
+}
+
+type Movie {
+    _id: ID!
+    title: String!
+    director: String!
+    genre: String!
+    year: Int!
+    country: String!
+    rating: Float!
+}

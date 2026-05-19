@@ -1,0 +1,24 @@
+type Genre {
+    _id: ID!
+    name: String!
+    description: String
+}
+
+input GenreInput {
+    name: String!
+    description: String
+}
+
+input EditGenreInput {
+    name: String
+    description: String
+}
+
+type Query {
+    getGenres: [Genre]
+}
+
+type Mutation {
+    createGenre(genre: GenreInput!): String!
+    updateGenre(_id: ID, genre: EditGenreInput!): String!
+}
