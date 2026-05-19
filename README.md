@@ -210,13 +210,3 @@ query {
   }
 }
 ```
-
----
-
-## Decisiones de diseno
-
-- **Patron Singleton en MongoDB**: la clase `MongoLib` mantiene una unica conexion activa durante toda la ejecucion mediante una propiedad estatica, evitando la creacion de multiples clientes.
-- **Contexto de Apollo**: la conexion a la base de datos se inyecta como contexto en cada peticion GraphQL, permitiendo que todos los resolvers accedan a ella sin instanciarla directamente.
-- **Fuente de datos dual**: actores y peliculas tienen una fuente estatica en memoria para demostrar operaciones sin base de datos, y tambien soporte MongoDB para persistencia real.
-- **Relacion Director-Genero**: los documentos de directores almacenan IDs de generos. El resolver anidado `Director.genres` los convierte en objetos completos en tiempo de ejecucion.
-- **JWT desde variable de entorno**: el secret de firma del token se lee desde `.env`, evitando valores hardcodeados en el codigo fuente.
